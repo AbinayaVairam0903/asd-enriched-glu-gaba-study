@@ -1,0 +1,2 @@
+Comparison,N_ROI,Observed_rho,Ordinary_p,BrainSMASH_p_two_sided,BrainSMASH_p_positive,BrainSMASH_p_negative,N_valid_null,q_BrainSMASH,FDR_significant
+GLU × GABA,77,0.7594247857405751,1.1932700206578459e-15,0.0001999600079984003,0.0001999600079984003,1.0,5000,0.0001999600079984003,True

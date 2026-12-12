@@ -1,0 +1,2 @@
+Region_set,Sample,mean_r,CI_low,CI_high,n_boot
+All ROIs,ABIDE_I+II (pooled),0.7237086746287569,0.5646298915981235,0.8330619573014036,10000

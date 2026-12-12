@@ -1,0 +1,112 @@
+# =====================================================================
+# requirements.txt  —  D:\glu_gaba_automated_new_pipeline
+# =====================================================================
+# PYTHON:  3.12 or 3.13  (verified on 3.13)
+#          numpy 2.5 and scipy 1.18 below need Python 3.12 or newer.
+#          On Python 3.10 / 3.11, see "OLDER PYTHON" at the bottom.
+#
+# INSTALL (Windows, from this folder):
+#     py -3.13 -m venv venv
+#     venv\Scripts\activate
+#     pip install -r requirements.txt
+#
+# RUN (from this folder, venv active):
+#     python hansen_variability_automated_analysis.py
+#     python cortical_permutation_analysis.py
+#     python ASD_SomMot_GLU_GABA_analysis.py
+#     python mediation_pathdiagrams_pipeline.py
+#     python Ados_Total_forest_plot_pipeline.py
+#     python brainsmash_analysis.py
+#     python glu_gaba_cohort_replication_analysis.py
+#     python glu_gaba_influence_analysis_analysis.py
+# =====================================================================
+
+
+# ---- Core: used by all 8 scripts -------------------------------------
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+scipy==1.18.1          # not used by the two mediation scripts
+
+# ---- Statistics -------------------------------------------------------
+patsy==1.0.3           # cortical_permutation, hansen_variability
+
+# ---- Plotting ---------------------------------------------------------
+seaborn==0.13.2        # hansen_variability
+
+# ---- Neuroimaging: ASD_SomMot_GLU_GABA_analysis.py --------------------
+nibabel==5.5.0         # reads the Schaefer400+TianS4 atlas .nii
+nilearn==0.14.1        # surface maps; must be >= 0.11 (uses SurfaceImage.from_volume,
+                       # load_fsaverage_data, plot_surf_stat_map(engine=...))
+
+# ---- Optional: ASD_SomMot_GLU_GABA_analysis.py -------------------------
+adjustText==1.4.0      # tidy ROI labels in panel c (else simple offsets are used)
+jinja2==3.1.6          # writes Table1/Table2 .tex files (else .tex is skipped)
+
+# Other packages pip installs automatically with the above
+# (no need to list them): contourpy, cycler, fonttools, kiwisolver,
+# packaging, pillow, pyparsing, python-dateutil, tzdata, joblib,
+# scikit-learn, threadpoolctl, lxml, requests, MarkupSafe, ...
+#
+# Standard library, nothing to install: os, sys, re, warnings, traceback
+#
+# NOT needed any more: statsmodels (it was used only by
+# subcortical_analysis.py, which is no longer in this folder).
+# If you add that script back, also install:  statsmodels==0.15.0
+
+
+# =====================================================================
+# DATA FILES  (all in data\)
+# =====================================================================
+#  hansen_variability_automated_analysis / cortical_permutation_analysis:
+#     glu_cpac_schaefer400_tianS4_balanced_AGE_SEX_FD_matched.csv
+#     gaba_cpac_schaefer400_tianS4_balanced_AGE_SEX_FD_matched.csv
+#  ASD_SomMot_GLU_GABA_analysis:
+#     Network_level_ASD_effects.csv
+#     SomMot_77ROI_ASD_Effects.csv
+#     00_SomMot_77ROI_ASD_Effect_Maps.csv
+#     02_SomMot_NIfTI_ROI_Matching.csv
+#     05_PRIMARY_BrainSMASH_Spatial_Convergence.csv
+#     Schaefer2018_400Parcels_7Networks_order_Tian_Subcortex_S4_MNI152NLin6Asym_2mm.nii
+#  mediation_pathdiagrams_pipeline:
+#     Mediation_{GLU_GLU,GABA_GABA,GLU_GABA,GABA_GLU}_Schaefer400_TianS4.csv
+#  Ados_Total_forest_plot_pipeline:
+#     Mediation_{GLU_GLU,GLU_GABA,GABA_GLU,GABA_GABA}_ADOS_Schaefer400_TianS4.csv
+#  brainsmash_analysis:
+#     glu_gaba_brainsmash_results_schaefer400_tianS4_5000.csv
+#  glu_gaba_cohort_replication_analysis:
+#     glu_gaba_cohort_replication_results_schaefer400_tianS4.csv
+#     glu_gaba_bootstrap_ci_results_schaefer400_tianS4.csv
+#  glu_gaba_influence_analysis_analysis:
+#     glu_gaba_influence_check_results_schaefer400_tianS4.csv
+#
+#  figs\ and result\ are created automatically.
+
+
+# =====================================================================
+# OTHER REQUIREMENTS
+# =====================================================================
+#  INTERNET (ASD_SomMot_GLU_GABA_analysis.py, first run only):
+#     nilearn downloads the fsaverage6 brain surface from osf.io and
+#     caches it in %USERPROFILE%\nilearn_data. If osf.io can't be
+#     reached, the script falls back to the built-in fsaverage5 and
+#     still finishes (surface maps are slightly lower resolution).
+#
+#  FONT: Arial (built into Windows; nothing to do).
+#
+#  RUN TIME: every script finishes in about 1–20 seconds.
+#
+#  HARMLESS MESSAGES you may see (results are not affected):
+#     PerformanceWarning: DataFrame is highly fragmented
+#         (cortical_permutation)
+#     RuntimeWarning: Meshes are not identical but have compatible
+#         number of vertices   (ASD_SomMot_GLU_GABA_analysis)
+
+
+# =====================================================================
+# OLDER PYTHON (3.10 or 3.11) — not verified, use only if needed:
+#   replace the pinned lines above with
+#     numpy>=1.24,<2.3   pandas>=2.0   matplotlib>=3.7   scipy>=1.10,<1.16
+#     patsy>=0.5.6   seaborn>=0.13
+#     nibabel>=5.0   nilearn>=0.11   adjustText>=1.0   jinja2>=3.1
+# =====================================================================
